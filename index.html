@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flores Amarillas Animadas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --bg:#0f172a;
+      --yellow:#ffd54a;
+      --petal:#ffde6a;
+      --center:#ffb300;
+    }
+    body{background: linear-gradient(180deg,var(--bg) 0%, #071024 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:3rem;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+
+    .garden{display:flex;gap:2.5rem;flex-wrap:wrap;align-items:center;justify-content:center}
+
+    .flower{position:relative;width:160px;height:160px;display:grid;place-items:center;filter:drop-shadow(0 18px 30px rgba(0,0,0,0.5));cursor:pointer;transform-origin:center}
+    .stem{position:absolute;left:50%;bottom:-120px;width:6px;height:120px;background:linear-gradient(180deg,#2d6a35,#14421f);border-radius:4px;transform:translateX(-50%);}
+
+    .petal{
+      position:absolute;width:72px;height:110px;border-radius:60% 60% 40% 40% / 70% 70% 30% 30%;background:radial-gradient(circle at 30% 30%, #ffffff33, var(--petal));transform-origin:50% 80%;box-shadow:inset -6px -10px 22px rgba(255,255,255,0.06), 0 6px 14px rgba(0,0,0,0.12);
+    }
+
+    .center{position:relative;z-index:3;width:56px;height:56px;border-radius:999px;background:radial-gradient(circle at 35% 30%, #fff2c7, var(--center));display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,0.25), inset 0 -6px 16px rgba(0,0,0,0.06);font-weight:700;color:#5a2b00}
+
+    .petal.p1{transform:rotate(0deg) translateY(-18px) rotate(0deg)}
+    .petal.p2{transform:rotate(45deg) translateY(-18px) rotate(-45deg)}
+    .petal.p3{transform:rotate(90deg) translateY(-18px) rotate(-90deg)}
+    .petal.p4{transform:rotate(135deg) translateY(-18px) rotate(-135deg)}
+    .petal.p5{transform:rotate(180deg) translateY(-18px) rotate(-180deg)}
+    .petal.p6{transform:rotate(225deg) translateY(-18px) rotate(-225deg)}
+    .petal.p7{transform:rotate(270deg) translateY(-18px) rotate(-270deg)}
+    .petal.p8{transform:rotate(315deg) translateY(-18px) rotate(-315deg)}
+
+    @keyframes floaty {
+      0%{transform:translateY(0) rotate(0deg)}
+      50%{transform:translateY(-10px) rotate(1deg)}
+      100%{transform:translateY(0) rotate(0deg)}
+    }
+
+    .flower .petal{animation:petal-sway 3.8s ease-in-out infinite;}
+    @keyframes petal-sway{
+      0%{transform:scale(1) translateY(-4px) rotate(var(--rot,0deg))}
+      30%{transform:scale(1.06) translateY(-12px) rotate(calc(var(--rot,0deg) + 2deg))}
+      60%{transform:scale(0.98) translateY(-6px) rotate(calc(var(--rot,0deg) - 3deg))}
+      100%{transform:scale(1) translateY(-4px) rotate(var(--rot,0deg))}
+    }
+
+    .flower{transition:transform .45s cubic-bezier(.2,.9,.2,1), filter .3s}
+    .flower:hover{transform:translateY(-12px) scale(1.05);filter:drop-shadow(0 28px 40px rgba(0,0,0,0.6))}
+
+    .floaty{animation:floaty 6s ease-in-out infinite}
+
+    .flower[data-i="1"] .petal{animation-delay:.05s}
+    .flower[data-i="2"] .petal{animation-delay:.3s}
+    .flower[data-i="3"] .petal{animation-delay:.6s}
+    .flower[data-i="4"] .petal{animation-delay:.9s}
+    .flower[data-i="5"] .petal{animation-delay:1.2s}
+    .flower[data-i="6"] .petal{animation-delay:1.5s}
+    .flower[data-i="7"] .petal{animation-delay:1.8s}
+    .flower[data-i="8"] .petal{animation-delay:2.1s}
+
+    .sparkle{position:absolute;width:14px;height:14px;border-radius:50%;background:linear-gradient(180deg,#fff6d8,#ed070794);opacity:0;pointer-events:none;box-shadow:0 10px 20px rgba(255,213,74,0.35)}
+    .sparkle.show{animation:pop 1.6s ease-out forwards}
+    @keyframes pop{0%{opacity:0;transform:translateY(12px) scale(.5)}30%{opacity:1;transform:translateY(-12px) scale(1.4)}100%{opacity:0;transform:translateY(-36px) scale(.10)}
+    }
+
+    @media(min-width:1024px){
+      .flower{width:200px;height:200px}
+      .petal{width:92px;height:132px}
+      .center{width:70px;height:70px}
+    }
+  </style>
+</head>
+<body>
+  <div class="max-w-6xl mx-auto text-center">
+    <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-6">❤️❤️❤️Jardín Kimera ❤️❤️❤️</h1>
+
+    <div class="garden" id="garden">
+      <!-- Más flores -->
+      
+        <div class="flower floaty" data-i="${i+1}" data-rot="0">
+          <div class="petal p1" style="--rot:0deg"></div>
+          <div class="petal p2" style="--rot:45deg"></div>
+          <div class="petal p3" style="--rot:90deg"></div>
+          <div class="petal p4" style="--rot:135deg"></div>
+          <div class="petal p5" style="--rot:180deg"></div>
+          <div class="petal p6" style="--rot:225deg"></div>
+          <div class="petal p7" style="--rot:270deg"></div>
+          <div class="petal p8" style="--rot:315deg"></div>
+          <div class="center">&nbsp;</div>
+          <div class="stem"></div>
+        </div>
+    </div>
+  </div>
+
+  <script>
+    const garden = document.getElementById('garden');
+    garden.addEventListener('click', e => {
+      const flower = e.target.closest('.flower');
+      if(!flower) return;
+      bloom(flower);
+    });
+
+    function bloom(flower){
+      flower.animate([
+        {transform: 'scale(1) translateY(0)'},
+        {transform: 'scale(1.1) translateY(-6px)'},
+        {transform: 'scale(1) translateY(0)'}
+      ],{duration:480,easing:'cubic-bezier(.2,.9,.2,1)'});
+
+      for(let i=0;i<12;i++){
+        const s = document.createElement('span');
+        s.className='sparkle';
+        const rect = flower.getBoundingClientRect();
+        const x = rect.left + rect.width/2 + (Math.random()-0.5)*140;
+        const y = rect.top + rect.height/2 + (Math.random()-0.5)*100;
+        s.style.left=x+'px';
+        s.style.top=y+'px';
+        document.body.appendChild(s);
+        setTimeout(()=> s.classList.add('show'), i*60);
+        setTimeout(()=> s.remove(), 2000 + i*60);
+      }
+    }
+
+    document.querySelectorAll('.flower').forEach((f,idx)=>{
+      f.style.transformOrigin='center';
+      f.querySelectorAll('.petal').forEach((p,i)=>{
+        const base = parseFloat(p.style.getPropertyValue('--rot')||0);
+        const offset = (Math.random()-0.5)*6;
+        p.style.setProperty('--rot',base+offset+'deg');
+      });
+      const speed = 3.4 + Math.random()*1.8;
+      f.querySelectorAll('.petal').forEach(p=> p.style.animationDuration = speed+'s');
+    });
+
+    document.body.addEventListener('dblclick', (ev)=>{
+      const x = ev.clientX; const y = ev.clientY;
+      plantFlower(x,y);
+    });
+
+    function plantFlower(x,y){
+      const f = document.createElement('div');
+      f.className='flower floaty';
+      f.style.position='absolute';
+      f.style.left=(x - 80)+'px';
+      f.style.top=(y - 80)+'px';
+      f.innerHTML = `
+        <div class="petal p1" style="--rot:0deg"></div>
+        <div class="petal p2" style="--rot:45deg"></div>
+        <div class="petal p3" style="--rot:90deg"></div>
+        <div class="petal p4" style="--rot:135deg"></div>
+        <div class="petal p5" style="--rot:180deg"></div>
+        <div class="petal p6" style="--rot:225deg"></div>
+        <div class="petal p7" style="--rot:270deg"></div>
+        <div class="petal p8" style="--rot:315deg"></div>
+        <div class="center">&nbsp;</div>
+        <div class="stem"></div>
+      `;
+      
+  // 1. Añadir al DOM
+  document.body.appendChild(f);
+
+  // 2. Aplicar misma lógica que a las flores iniciales
+  f.querySelectorAll('.petal').forEach(p=>{
+    const base = parseFloat(p.style.getPropertyValue('--rot')||0);
+    const offset = (Math.random()-0.5)*6;
+    p.style.setProperty('--rot',base+offset+'deg');
+    const speed = 3.4 + Math.random()*1.8;
+    p.style.animationDuration = speed+'s';
+  });
+
+  // 3. Darle click para sacar chispas
+  f.addEventListener('click', ()=> bloom(f));
+
+  // 4. Borrar la flor después de 20s
+  setTimeout(()=> f.remove(), 20000);
+    }
+  </script>
+</body>
+</html>
